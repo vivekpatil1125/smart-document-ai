@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+
+# ML
+backend/trained_models/
+backend/uploads/
+backend/chroma_db/
+
+# VS Code
+.vscode/
+
+# Python caches
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db

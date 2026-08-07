@@ -1,14 +1,19 @@
 from app.ml.model_manager import load_model
 
-pipeline, labels = load_model()
 
-while True:
+def main():
+    pipeline, labels = load_model()
 
-    text = input("\nEnter Text (exit to quit): ")
+    while True:
+        text = input("\nEnter Text (exit to quit): ")
 
-    if text.lower() == "exit":
-        break
+        if text.lower() == "exit":
+            break
 
-    prediction = pipeline.predict([text])[0]
+        prediction = pipeline.predict([text])[0]
+        label = labels[prediction]
+        print(f"\nPredicted Category: {label}")
 
-    print(f"\nPredicted Category: {labels[prediction]}")
+
+if __name__ == "__main__":
+    main()
