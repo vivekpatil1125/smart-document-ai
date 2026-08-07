@@ -8,7 +8,7 @@ from app.ml.model_manager import save_model
 
 
 def main():
-    print("Loading DocLayNet dataset...\n")
+    print("Loading local document dataset...\n")
 
     texts, labels = load_dataset()
 

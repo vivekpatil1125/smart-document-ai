@@ -45,6 +45,12 @@ class ClassifierService:
         if not normalized:
             return None
 
+        # Prefer strong resume/medical/legal/research signals over generic invoice words.
+        if any(term in normalized for term in ["assignment", "leetcode", "algorithm", "c#", "java", "python", "array", "linked list", "function", "class", "method", "code"]):
+            if any(term in normalized for term in ["resume", "skills", "experience", "education", "employment", "candidate"]):
+                return "Resume", 0.6
+            return "Research", 0.55
+
         scores = {}
         for category, keywords in self.KEYWORD_RULES.items():
             score = 0
@@ -59,6 +65,10 @@ class ClassifierService:
 
         best_category, best_score = max(scores.items(), key=lambda item: item[1])
         if best_score < 2:
+            return None
+
+        # Avoid spurious invoice classification from generic financial wording in non-invoice documents.
+        if best_category == "Invoice" and "invoice" not in normalized and "bill" not in normalized and "payment" not in normalized:
             return None
 
         confidence = min(0.99, 0.2 + (best_score / 10.0))
