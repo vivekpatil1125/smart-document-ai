@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+joblib
+pymupdf
+langchain
+langchain-community
+chromadb
+sentence-transformers
+google-generativeai
+python-dotenv
+python-multipart
