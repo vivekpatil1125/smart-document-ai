@@ -1,17 +1,20 @@
-import sys
-from pathlib import Path
-
 from fastapi import FastAPI
-
-BACKEND_DIR = Path(__file__).resolve().parent
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
-
+from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes import router
 
-app = FastAPI(
-    title="Smart Document AI",
-    version="1.0.0"
+app = FastAPI(title="Smart Document AI", version="1.0")
+
+# Configure CORS to allow requests from the React frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(router)
+
+@app.get("/")
+def read_root():
+    return {"message": "Smart Document AI Backend is running"}
