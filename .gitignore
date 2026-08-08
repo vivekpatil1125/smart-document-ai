@@ -8,6 +8,9 @@ datasets/
 DocLayNet/
 uploads/
 backend/dataset/
+backend/uploads/
+backend/chroma_db/
+backend/trained_models/
 
 # Python cache
 __pycache__/
