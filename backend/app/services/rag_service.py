@@ -14,7 +14,6 @@ class RAGService:
 
     def index_document(self, filename: str, text: str, chunk_size: int = 1000):
         """Splits document text into chunks and stores them in ChromaDB."""
-        # Simple character-based chunking
         chunks = [text[i:i + chunk_size] for i in range(0, len(text), chunk_size)]
         
         # Clear existing entries for this file if re-uploaded
@@ -25,7 +24,6 @@ class RAGService:
         ids = [f"{filename}_chunk_{i}" for i in range(len(chunks))]
         metadatas = [{"filename": filename, "chunk_index": i} for i in range(len(chunks))]
         
-        # Add chunks to ChromaDB collection
         self.collection.add(
             documents=chunks,
             ids=ids,
@@ -34,7 +32,6 @@ class RAGService:
 
     def query_document(self, filename: str, question: str) -> str:
         """Retrieves relevant chunks for a document and queries Gemini for an answer."""
-        # Query ChromaDB filtering by filename
         results = self.collection.query(
             query_texts=[question],
             n_results=3,
@@ -58,7 +55,6 @@ Question:
 {question}
 """
 
-        # Generate response using Gemini API
         response = self.client.models.generate_content(
             model='gemini-2.5-flash',
             contents=prompt

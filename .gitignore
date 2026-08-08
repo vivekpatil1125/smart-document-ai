@@ -1,22 +1,21 @@
-# Python
+# Virtual Environment
 .venv/
+env/
+venv/
+
+# Datasets, uploads, and large binaries
+datasets/
+DocLayNet/
+uploads/
+backend/dataset/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-# Environment
-.env
-
-# ML
-backend/trained_models/
-backend/uploads/
-backend/chroma_db/
-
-# VS Code
+# IDE and OS files
 .vscode/
-
-# Python caches
-.pytest_cache/
-
-# OS
+.idea/
 .DS_Store
 Thumbs.db
