@@ -3,7 +3,7 @@
 env/
 venv/
 
-# Datasets, uploads, and large binaries
+# Datasets, uploads, and large files
 datasets/
 DocLayNet/
 uploads/
@@ -22,3 +22,8 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
